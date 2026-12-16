@@ -1,0 +1,45 @@
+[saving_info]
+#Where to store the results
+    resdirname = "first_run_H2O,CO"     #string, name of the folder to save the results to
+
+[pre_process]
+#parameters for the pre-processing
+# the data should be saved in a folder name "data" at the root
+    cut_telluric = [0]        #0 or 1, 0 is false, 1 is true, remove telluric lines
+    std_treshold = [4]       #float, treshold for the standard clipping
+    peak_width = [2]          #int, numbers of points to remove around the peak, in pixels
+    crop_nm = [0.8]           #float, crop at end of chunks to remove bad data
+    star_folder = ["data/bPic1AUSpec_extrawidecut.dat"]          #path, to the folder which contains the stellar spectrum
+
+[merge_obs]
+#parameters to merge the observations
+    planet = ["bet Pic c"]    #str, name of the planet being observed
+    chunk_gap = [1000]        #float, treshold to split the spectra into smaller chunks
+    show = ["0"]            #str, 0 is false, 1 is true, whether to show plots during the process
+
+[create_model]
+#parameters to create the model spectra for different species
+    planet = ["bet Pic c"]    #str, planet building model for
+    wl_range = ["1900,5530"]  #str, wavelength to consider for the model
+    species = ["H2O", "CO"]         #str, species to consider in the model
+    vmr = [[[1e-2, 1e-5, 3]], [[1e-2, 1e-5, 3]]]           #list of list of list, (outer = list of all vmr, middle = for each set of species, inner = for each species) start, stop, nb, for np.arange, volume mixing ratio to use for the species
+    T_int = [600, 1250, 1900]                #float, temperature of the planet to use for the model
+    radius = [1, 1.2, 1.4]              #float, radius of the planet to use, in Jupiter masses
+    log_g = [4.24]                #float, log g of the planet
+    k_IR = [0.1, 0.5, 0.9]                 #float, atm opacity of the planet
+    rot = [0.5, 10, 20]                  #float, radial velocity of the planet
+    epsilon = [0.81]              #float, limb darkening of the planet
+    star_file = ["data/bPic1AUSpec_extrawidecut.dat"]            #path, to the stellar spectra
+    show = ['0']            #str, 0 is false, 1 is true, whether to show the figures as the code runs
+
+[weighting]
+#parameters to use while weighting the SNR
+    min_rv = [0.5]               #float, minimum ratio between the rad vel and the max orbital rad vel (separation)
+    vel_linspace = ["-300,300,601"]         #list, parameters to use to create the velocity array
+    err_weight = ["1"]       #str, 0 is false, 1 is true, additional weighting based on noise
+    anti_SNR = ["1"]         #str, 0 is false, 1 is true, whether to evaluate the SNR from the signal of the other side of the star
+    show = ["0"]            #str, 0 is false, 1 is true, whether to show the figures as the code runs
+
+[best_fit]
+#parameters to use to find the best fit
+    param_to_compare = ["species", "vmr", "T_int", "radius", "k_IR", "rot"]     #species must be included if vmr is
